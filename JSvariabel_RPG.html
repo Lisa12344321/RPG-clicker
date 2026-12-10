@@ -54,7 +54,7 @@
             background: #1b1b3a;
         }
 
-        .campfire {
+        .fireplace {
             background: #3d1e1e;
             border-color: #e67e22;
         }
@@ -69,19 +69,19 @@
 
         <div class="stat-box">
             <p>Level: <strong id="charLevel">1</strong></p>
-            <p>Guld: <strong id="charGold">100</strong> mynt</p>
-            <p>Utrustning: <strong id="charGear">Träsvärd</strong></p>
+            <p>Pepparkakor: <strong id="charGingerBread">100</strong></p>
+            <p>Utrustning: <strong id="charGear">Händer</strong></p>
         </div>
 
         <p id="statusMsg">Klicka på knapparna för att spela!</p>
 
         <div class="btn-grid">
             <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
-            <button id="swordBtn" onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
+            <button id="swordBtn" onclick="buySword()">2. Köp Kavel (-50 pepparkakor)</button>
             <button id="legendBtn" onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
             <button onclick="changeName()">4. Byt namn</button>
-            <button onclick="openChest()">5. Öppna mystisk kista (Kostar 40 guld)</button>
-            <button onclick="document.getElementById('characterCard').classList.toggle('campfire')">6. Vila vid lägerelden</button>
+            <button onclick="openChest()">5. Öppna mystisk kista (Kostar 40 pepparkakor)</button>
+            <button onclick="document.getElementById('characterCard').classList.toggle('fireplace')">6. He på kaminen</button>
             
         </div>
     </div>
@@ -89,7 +89,7 @@
     <script>
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
-        let guld = 100;
+        let pepparkakor = 100;
         
 
         // -------------------------------------------------------------
@@ -102,30 +102,30 @@
         function levelUp() {
             // Skriv din kod här:
             level += 1
-            guld += 25
-            document.getElementById('charGold').textContent = guld
+            pepparkakor += 25
+            document.getElementById('charGingerBread').textContent = pepparkakor
             document.getElementById('charLevel').textContent = level
-            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och tjänade 25 guld!"
+            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och tjänade 25 pepparkakor!"
         }
 
         // -------------------------------------------------------------
         // UPPGIFT 2: Funktionen buySword()
         // När man klickar på knapp 2 ska:
         // 1. Minska variabeln 'guld' med 50 (Tips: guld = guld - 50;)
-        // 2. Ändra textContent på 'charGold' så att det nya guldvärdet syns.
+        // 2. Ändra textContent på 'charGingerBread' så att det nya guldvärdet syns.
         // 3. Ändra textContent på 'charGear' till "Magiskt Svärd".
         // 4. Ändra textContent på 'statusMsg' till "Du köpte ett Magiskt Svärd!".
         // -------------------------------------------------------------
         function buySword() {
             // Skriv din kod här:
-            if (guld >= 50) {
-                guld -= 50
-                document.getElementById('swordBtn').textContent = "2. Magiskt Svärd (Köpt)"
-                document.getElementById('charGold').textContent = guld
-                document.getElementById('charGear').textContent = "Magiskt Svärd"
-                document.getElementById('statusMsg').textContent = "Du köpte ett Magiskt Svärd!"
+            if (pepparkakor >= 50) {
+                pepparkakor -= 50
+                document.getElementById('swordBtn').textContent = "2. Kavel (Köpt)"
+                document.getElementById('charGingerBread').textContent = pepparkakor
+                document.getElementById('charGear').textContent = "Kavel"
+                document.getElementById('statusMsg').textContent = "Du köpte en kavel!"
             } else {
-                document.getElementById('statusMsg').textContent = "Du har för lite guld!"
+                document.getElementById('statusMsg').textContent = "Du har för lite pepparkakor!"
             
             }
         
@@ -144,18 +144,18 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
-            if (level >= 10 && guld >= 300) {
+            if (level >= 10 && pepparkakor >= 300) {
                 level *= 2
-                guld += 200
+                pepparkakor += 200
                 document.getElementById('legendBtn').disabled = true;
                 document.getElementById('charLevel').textContent = level
-                document.getElementById('charGold').textContent = guld
+                document.getElementById('charGingerBread').textContent = pepparkakor
                 document.getElementById('charTitle').textContent = "Legendarisk Mästare"
                 document.getElementById('charTitle').style.color = "#f1c40f"
-                document.getElementById('statusMsg').textContent = "Du har nått legendarisk status och har fått dubbelt så hög level och +200 guld!"
+                document.getElementById('statusMsg').textContent = "Du har nått legendarisk status och har fått dubbelt så hög level och +200 pepparkakor!"
                 document.getElementById('characterCard').classList.add("legendary")
             } else {
-                document.getElementById('statusMsg').textContent = "Du måste vara minst level 10 och ha minst 300 guld!"
+                document.getElementById('statusMsg').textContent = "Du måste vara minst level 10 och ha minst 300 pepparkakor!"
             }
 
             }
@@ -167,15 +167,15 @@
         }
 
         function openChest() {
-            if (guld >= 40) {
-                guld -= 40
+            if (pepparkakor >= 40) {
+                pepparkakor -= 40
                 if (Math.random() > 0.5) {
-                    guld += 150
-                    document.getElementById('statusMsg').textContent = "Du fick 150 guld"
+                    pepparkakor += 150
+                    document.getElementById('statusMsg').textContent = "Du fick 150 pepparkakor"
                     document.getElementById('statusMsg').style.color = "#00ff44"
                 } else {
-                    guld = Math.round(guld / 2)
-                    document.getElementById('statusMsg').textContent = "Du förlorade hälften av ditt guld! - " + guld + " guld!"
+                    pepparkakor = Math.round(pepparkakor / 2)
+                    document.getElementById('statusMsg').textContent = "Du förlorade hälften av dina pepparkakor! - " + pepparkakor + " pepparkakor!"
                     document.getElementById('statusMsg').style.color = "#ff0000"
                     
                 }
@@ -183,7 +183,7 @@
                 document.getElementById('statusMsg').textContent = "Du har inte råd!"
         
             }
-            document.getElementById('charGold').textContent = guld
+            document.getElementById('charGingerBread').textContent = pepparkakor
         }
 
     </script>
