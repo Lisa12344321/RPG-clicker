@@ -91,6 +91,7 @@
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
         let pepparkakor = 100;
+        let harKavel = false;
         
 
         // -------------------------------------------------------------
@@ -103,10 +104,15 @@
         function levelUp() {
             // Skriv din kod här:
             level += 1
-            pepparkakor += 25
+            if (harKavel) {
+                antal = 50
+            } else {
+                antal = 25
+            } 
+            pepparkakor += antal
             document.getElementById('charGingerBread').textContent = pepparkakor
             document.getElementById('charLevel').textContent = level
-            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och tjänade 25 pepparkakor!"
+            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och tjänade " + antal + " pepparkakor!"
         }
 
         // -------------------------------------------------------------
@@ -121,6 +127,7 @@
             // Skriv din kod här:
             if (pepparkakor >= 50) {
                 pepparkakor -= 50
+                harKavel = true
                 document.getElementById('swordBtn').textContent = "2. Kavel (Köpt)"
                 document.getElementById('charGingerBread').textContent = pepparkakor
                 document.getElementById('charGear').textContent = "Kavel"
