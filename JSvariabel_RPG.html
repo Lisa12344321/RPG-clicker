@@ -94,7 +94,7 @@
             <button id="legendBtn" onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
             <button onclick="changeName()">4. Byt namn</button>
             <button onclick="openChest()">5. Öppna mystisk kista (Kostar 40 pepparkakor)</button>
-            <button onclick="document.getElementById('characterCard').classList.toggle('fireplace')">6. He på kaminen</button>
+            <button onclick="document.getElementById('characterCard').classList.toggle('fireplace'); document.getElementById('statusMsg').style.color = 'white'">6. He på kaminen</button>
             <button id="bossBtn" onclick="defeatBoss()">7. Besegra pepparkaksdraken</button>
             
         </div>
@@ -105,6 +105,8 @@
         let level = 1;
         let pepparkakor = 100;
         let harKavel = false;
+        let harFormar = false;
+        let harKniv = false;
         let drakeBesegrad = false;
         
 
@@ -117,12 +119,21 @@
         // -------------------------------------------------------------
         function levelUp() {
             // Skriv din kod här:
+            document.getElementById('statusMsg').style.color = "white"
             level += 1
             if (harKavel) {
                 antal = 50
             } else {
                 antal = 25
-            } 
+            }
+
+            if (harFormar) {
+                antal = 100
+            }
+            if (harKniv) {
+                antal = 200
+            }
+
             pepparkakor += antal
             document.getElementById('charGingerBread').textContent = pepparkakor
             document.getElementById('charLevel').textContent = level
@@ -152,13 +163,29 @@
         // -------------------------------------------------------------
         function buySword() {
             // Skriv din kod här:
-            if (pepparkakor >= 50) {
+            document.getElementById('statusMsg').style.color = "white"
+            if (pepparkakor >= 50 && !harKavel) {
                 pepparkakor -= 50
                 harKavel = true
-                document.getElementById('swordBtn').textContent = "2. Kavel (Köpt)"
+                document.getElementById('swordBtn').textContent = "2. Köp pepparkaksformar (-200 pepparkakor)"
                 document.getElementById('charGingerBread').textContent = pepparkakor
                 document.getElementById('charGear').textContent = "Kavel"
                 document.getElementById('statusMsg').textContent = "Du köpte en kavel!"
+            } else if (pepparkakor >= 200 && !harFormar) {
+                pepparkakor -= 200
+                harFormar = true
+                document.getElementById('swordBtn').textContent = "2. Köp kniv (-1000 pepparkakor)"
+                document.getElementById('charGingerBread').textContent = pepparkakor
+                document.getElementById('charGear').textContent = "Kavel, Pepparkaksformar"
+                document.getElementById('statusMsg').textContent = "Du köpte pepparkaksformar!"
+            } else if (pepparkakor >= 1000 && !harKniv) {
+                pepparkakor -= 1000
+                harKniv = true
+                document.getElementById('swordBtn').textContent = "2. Köpt allt"
+                document.getElementById('charGingerBread').textContent = pepparkakor
+                document.getElementById('charGear').textContent = "Kavel, Pepparkaksformar, Kniv"
+                document.getElementById('statusMsg').textContent = "Du köpte en kniv!"
+                document.getElementById('swordBtn').disabled = true;
             } else {
                 document.getElementById('statusMsg').textContent = "Du har för lite pepparkakor!"
             
@@ -179,6 +206,7 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
+            document.getElementById('statusMsg').style.color = "white"
             if (level >= 10 && pepparkakor >= 300) {
                 level *= 2
                 pepparkakor += 200
@@ -196,6 +224,7 @@
             }
 
         function changeName() {
+            document.getElementById('statusMsg').style.color = "white"
             let nyttNamn = prompt("Vad ska du heta?");
             if (nyttNamn !== null && nyttNamn !== "") {
                 document.getElementById('gameTitle').textContent = nyttNamn
@@ -204,6 +233,7 @@
         }
 
         function openChest() {
+            document.getElementById('statusMsg').style.color = "white"
             if (pepparkakor >= 40) {
                 pepparkakor -= 40
                 if (Math.random() > 0.5) {
@@ -224,13 +254,15 @@
         }
 
         function defeatBoss() {
-            if (level >= 8 && harKavel && !drakeBesegrad) {
+            document.getElementById('statusMsg').style.color = "white"
+            if (level >= 8 && harKniv && !drakeBesegrad) {
                 pepparkakor += 500
+                document.getElementById('charGingerBread').textContent = pepparkakor
                 drakeBesegrad = true;
-                document.getElementById("statusMsg").textContent = "Du besegrade pepparkaksdraken!"
+                document.getElementById("statusMsg").textContent = "Du besegrade pepparkaksdraken och tjänade 500 pepparkakor!"
                 document.getElementById("bossBtn").disabled = true;
             } else {
-                document.getElementById("statusMsg").textContent = "Du kan inte besegra pepparkaksdraken än"
+                document.getElementById("statusMsg").textContent = "Du måste vara minst level 8 och ha en kniv!"
             }
         }
 
