@@ -68,7 +68,7 @@
             border-color: #0be4b9;
         }
 
-        .tomte {
+        .pepparkaka {
             border-color: #ff0000;
         }
 
@@ -95,6 +95,7 @@
             <button onclick="changeName()">4. Byt namn</button>
             <button onclick="openChest()">5. Öppna mystisk kista (Kostar 40 pepparkakor)</button>
             <button onclick="document.getElementById('characterCard').classList.toggle('fireplace')">6. He på kaminen</button>
+            <button id="bossBtn" onclick="defeatBoss()">7. Besegra pepparkaksdraken</button>
             
         </div>
     </div>
@@ -104,6 +105,7 @@
         let level = 1;
         let pepparkakor = 100;
         let harKavel = false;
+        let drakeBesegrad = false;
         
 
         // -------------------------------------------------------------
@@ -134,8 +136,8 @@
                 document.getElementById("charTitle").textContent = "Pepparkaksbagare"
                 document.getElementById("characterCard").classList.add("pepparkaksbagare")
             } else if (level === 20) {
-                document.getElementById("charTitle").textContent = "🎅"
-                document.getElementById("characterCard").classList.add("tomte")
+                document.getElementById("charTitle").textContent = "Pepparkaka"
+                document.getElementById("characterCard").classList.add("pepparkaka")
             } 
             
         }
@@ -219,6 +221,17 @@
         
             }
             document.getElementById('charGingerBread').textContent = pepparkakor
+        }
+
+        function defeatBoss() {
+            if (level >= 8 && harKavel && !drakeBesegrad) {
+                pepparkakor += 500
+                drakeBesegrad = true;
+                document.getElementById("statusMsg").textContent = "Du besegrade pepparkaksdraken!"
+                document.getElementById("bossBtn").disabled = true;
+            } else {
+                document.getElementById("statusMsg").textContent = "Du kan inte besegra pepparkaksdraken än"
+            }
         }
 
     </script>
