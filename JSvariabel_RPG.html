@@ -9,12 +9,12 @@
             display: flex; 
             justify-content: center; 
             padding: 40px; 
-            background: #1a1a2e; 
+            background: #570000; 
             color: #fff; 
         }
         .card { 
-            background: #16213e; 
-            border: 3px solid #0f3460; 
+            background: #740303; 
+            border: 3px solid #003a0a; 
             padding: 25px; 
             border-radius: 12px; 
             width: 320px; 
@@ -22,7 +22,7 @@
             transition: 0.3s;
         }
         .stat-box { 
-            background: #0f3460; 
+            background: #570000; 
             padding: 12px; 
             margin: 15px 0; 
             border-radius: 8px; 
@@ -38,25 +38,26 @@
             padding: 12px; 
             border: none; 
             border-radius: 6px; 
-            background: #e94560; 
+            background: #026313; 
             color: white; 
             font-weight: bold; 
             cursor: pointer; 
         }
-        button:hover { background: #ff6b81; }
+        button:hover { background: #0a8a22; }
 
-        button:disabled { background: #8b3945; }
+        button:disabled { background: #003a0a; }
 
         /* CSS-klass som ska aktiveras via JS i Uppgift 3 */
         .legendary { 
             border-color: #f1c40f; 
             box-shadow: 0 0 20px #f1c40f; 
-            background: #1b1b3a;
+            background: #977900;
         }
 
         .fireplace {
             background: #3d1e1e;
             border-color: #e67e22;
+            box-shadow: 0 0 20px #f1c40f; 
         }
 
     </style>
@@ -162,8 +163,10 @@
 
         function changeName() {
             let nyttNamn = prompt("Vad ska du heta?");
-            document.getElementById('gameTitle').textContent = nyttNamn
-            document.getElementById('statusMsg').textContent = "Du heter nu " + nyttNamn + "!"
+            if (nyttNamn !== null && nyttNamn !== "") {
+                document.getElementById('gameTitle').textContent = nyttNamn
+                document.getElementById('statusMsg').textContent = "Du heter nu " + nyttNamn + "!"
+            }
         }
 
         function openChest() {
@@ -176,7 +179,7 @@
                 } else {
                     pepparkakor = Math.round(pepparkakor / 2)
                     document.getElementById('statusMsg').textContent = "Du förlorade hälften av dina pepparkakor! - " + pepparkakor + " pepparkakor!"
-                    document.getElementById('statusMsg').style.color = "#ff0000"
+                    document.getElementById('statusMsg').style.color = "#ff8585"
                     
                 }
             } else {
