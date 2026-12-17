@@ -60,6 +60,18 @@
             box-shadow: 0 0 20px #f1c40f; 
         }
 
+        .degexpert {
+            border-color: #e47513;
+        }
+
+        .pepparkaksbagare {
+            border-color: #0be4b9;
+        }
+
+        .tomte {
+            border-color: #ff0000;
+        }
+
     </style>
 </head>
 <body>
@@ -113,6 +125,19 @@
             document.getElementById('charGingerBread').textContent = pepparkakor
             document.getElementById('charLevel').textContent = level
             document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och tjänade " + antal + " pepparkakor!"
+            
+            if (level === 5) {
+                document.getElementById("charTitle").textContent = "Degexpert"
+                document.getElementById("characterCard").classList.add("degexpert")
+
+            } else if (level === 10) {
+                document.getElementById("charTitle").textContent = "Pepparkaksbagare"
+                document.getElementById("characterCard").classList.add("pepparkaksbagare")
+            } else if (level === 20) {
+                document.getElementById("charTitle").textContent = "🎅"
+                document.getElementById("characterCard").classList.add("tomte")
+            } 
+            
         }
 
         // -------------------------------------------------------------
